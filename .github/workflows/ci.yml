@@ -3,6 +3,7 @@ name: ci
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -18,3 +19,10 @@ jobs:
 
       - name: Check service worker syntax
         run: node --check makeitwork.cloud/sw.js
+
+  factory-review:
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && !github.event.pull_request.draft
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: makeitworkcloud/shared-workflows/.github/workflows/factory-pr-review.yml@main
